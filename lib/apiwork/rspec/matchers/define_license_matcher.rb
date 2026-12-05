@@ -27,6 +27,7 @@ module Apiwork
           @subject = subject
           license = subject.license
           return fail_with("expected #{format_subject} to define license #{@name.inspect}") unless license
+
           unless license.name == @name
             return fail_with("expected #{format_subject} to define license #{@name.inspect}, but got #{license.name.inspect}")
           end

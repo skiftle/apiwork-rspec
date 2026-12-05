@@ -73,9 +73,11 @@ module Apiwork
           parts = ["define enum #{@name.inspect}"]
           parts << 'that is deprecated' if @checks.key?(:deprecated)
           parts << "with values #{@expected_values.inspect}" if @expected_values
+
           VALUE_CHECKS.each_key do |key|
             parts << "with #{key} #{@checks[key].inspect}" if @checks.key?(key)
           end
+
           parts.join(' ')
         end
 
@@ -131,6 +133,7 @@ module Apiwork
               "with #{key} #{@checks[key].inspect}, but got #{actual.inspect}",
             )
           end
+
           true
         end
       end

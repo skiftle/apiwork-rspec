@@ -76,6 +76,7 @@ RSpec.describe Apiwork::RSpec::Matchers::HaveAssociationMatcher do
         representation = build_representation(
           associations: { lines: build_association(writable: :update) },
         )
+
         matcher = described_class.new(:lines).writable(:create)
 
         expect(matcher.matches?(representation)).to be(false)
@@ -178,6 +179,7 @@ RSpec.describe Apiwork::RSpec::Matchers::HaveAssociationMatcher do
       representation = build_representation(
         associations: { lines: build_association(include_strategy: :always) },
       )
+
       matcher = described_class.new(:lines).with_include(:always)
 
       expect(matcher.matches?(representation)).to be(true)
@@ -193,9 +195,11 @@ RSpec.describe Apiwork::RSpec::Matchers::HaveAssociationMatcher do
   describe '#with_representation' do
     it 'returns true when representation matches' do
       klass = Class.new
+
       representation = build_representation(
         associations: { lines: build_association(representation_class: klass) },
       )
+
       matcher = described_class.new(:lines).with_representation(klass)
 
       expect(matcher.matches?(representation)).to be(true)
@@ -213,6 +217,7 @@ RSpec.describe Apiwork::RSpec::Matchers::HaveAssociationMatcher do
       representation = build_representation(
         associations: { lines: build_association(description: 'Invoice line items') },
       )
+
       matcher = described_class.new(:lines).with_description('Invoice line items')
 
       expect(matcher.matches?(representation)).to be(true)
@@ -230,6 +235,7 @@ RSpec.describe Apiwork::RSpec::Matchers::HaveAssociationMatcher do
       representation = build_representation(
         associations: { lines: build_association(example: [{ id: 1 }]) },
       )
+
       matcher = described_class.new(:lines).with_example([{ id: 1 }])
 
       expect(matcher.matches?(representation)).to be(true)

@@ -73,9 +73,11 @@ module Apiwork
           parts = ["have resource #{@name.inspect}"]
           parts << "under #{@parents.map(&:inspect).join(', ')}" if @parents.any?
           parts << 'that is singular' if @checks.key?(:singular)
+
           VALUE_CHECKS.each_key do |key|
             parts << "with #{key} #{@checks[key].inspect}" if @checks.key?(key)
           end
+
           parts.join(' ')
         end
 
@@ -98,6 +100,7 @@ module Apiwork
           end
 
           resource = parent.resources[@name]
+
           unless resource
             if @parents.any?
               fail_with(
@@ -134,6 +137,7 @@ module Apiwork
               "with #{key} #{@checks[key].inspect}, but got #{actual.inspect}",
             )
           end
+
           true
         end
       end

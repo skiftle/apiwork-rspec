@@ -17,7 +17,6 @@ module Apiwork
           root = subject.root_key
           actual_singular = root.singular
           actual_plural = root.plural
-
           return true if actual_singular == @singular && actual_plural == @plural
 
           fail_with(

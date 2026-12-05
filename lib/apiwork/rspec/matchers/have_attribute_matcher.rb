@@ -199,9 +199,11 @@ module Apiwork
           parts << "of type #{@checks[:type].inspect}" if @checks.key?(:type)
           boolean_parts = boolean_description_parts
           parts << "that is #{join_sentence(boolean_parts)}" if boolean_parts.any?
+
           VALUE_CHECKS.except(:type).each_key do |key|
             parts << "with #{key} #{@checks[key].inspect}" if @checks.key?(key)
           end
+
           parts.join(' ')
         end
 
@@ -225,6 +227,7 @@ module Apiwork
               "#{format_value_check(key, @checks[key])}, but got #{actual.inspect}",
             )
           end
+
           true
         end
 
@@ -237,6 +240,7 @@ module Apiwork
               "expected #{format_subject} to have attribute #{@name.inspect} that is #{key}, but it is not",
             )
           end
+
           true
         end
 
@@ -244,6 +248,7 @@ module Apiwork
           return true unless @checks.key?(:writable)
 
           expected = @checks[:writable]
+
           if expected == true
             return true if attribute.writable?
 
@@ -272,9 +277,11 @@ module Apiwork
         def boolean_description_parts
           parts = []
           BOOLEAN_CHECKS.each_key { |key| parts << key.to_s if @checks.key?(key) }
+
           if @checks.key?(:writable)
             parts << (@checks[:writable] == true ? 'writable' : "writable for #{@checks[:writable].inspect}")
           end
+
           parts
         end
       end

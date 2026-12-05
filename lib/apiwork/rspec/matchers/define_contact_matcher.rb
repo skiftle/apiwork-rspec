@@ -43,6 +43,7 @@ module Apiwork
           @subject = subject
           contact = subject.contact
           return fail_with("expected #{format_subject} to define contact #{@name.inspect}") unless contact
+
           unless contact.name == @name
             return fail_with("expected #{format_subject} to define contact #{@name.inspect}, but got #{contact.name.inspect}")
           end
@@ -52,9 +53,11 @@ module Apiwork
 
         def description
           parts = ["define contact #{@name.inspect}"]
+
           VALUE_CHECKS.each_key do |key|
             parts << "with #{key} #{@checks[key].inspect}" if @checks.key?(key)
           end
+
           parts.join(' ')
         end
 
@@ -72,6 +75,7 @@ module Apiwork
               "with #{key} #{@checks[key].inspect}, but got #{actual.inspect}",
             )
           end
+
           true
         end
       end

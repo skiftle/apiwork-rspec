@@ -98,6 +98,7 @@ module Apiwork
               "#{format_value_check(key, @checks[key])}, but got #{actual.inspect}",
             )
           end
+
           true
         end
 
@@ -110,6 +111,7 @@ module Apiwork
               "expected #{format_subject} to have variant #{@name.inspect} that is #{key}, but it is not",
             )
           end
+
           true
         end
 

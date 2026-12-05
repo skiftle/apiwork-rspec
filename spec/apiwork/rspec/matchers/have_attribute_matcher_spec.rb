@@ -297,6 +297,7 @@ RSpec.describe Apiwork::RSpec::Matchers::HaveAttributeMatcher do
           amount: build_attribute(filterable: true, min: 0, sortable: true, type: :integer),
         },
       )
+
       matcher = described_class.new(:amount).of_type(:integer).filterable.sortable.with_min(0)
 
       expect(matcher.matches?(representation)).to be(true)

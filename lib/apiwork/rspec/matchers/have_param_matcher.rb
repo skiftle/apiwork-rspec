@@ -159,9 +159,11 @@ module Apiwork
           parts << "of type #{@checks[:type].inspect}" if @checks.key?(:type)
           boolean_parts = boolean_description_parts
           parts << "that is #{join_sentence(boolean_parts)}" if boolean_parts.any?
+
           (VALUE_CHECKS - [:type]).each do |key|
             parts << "with #{key} #{@checks[key].inspect}" if @checks.key?(key)
           end
+
           parts.join(' ')
         end
 
@@ -184,6 +186,7 @@ module Apiwork
               "#{format_value_check(key, @checks[key])}, but got #{actual.inspect}",
             )
           end
+
           true
         end
 
@@ -199,6 +202,7 @@ module Apiwork
               "that is #{check_name}, but it is not",
             )
           end
+
           true
         end
 

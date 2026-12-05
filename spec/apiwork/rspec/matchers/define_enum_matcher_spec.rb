@@ -50,10 +50,12 @@ RSpec.describe Apiwork::RSpec::Matchers::DefineEnumMatcher do
   describe '#deprecated' do
     it 'returns true when enum is deprecated' do
       definition = build_enum_definition(deprecated: true, values: %w[old new])
+
       api = build_api(
         enum_registry: { legacy: definition },
         enum_values: { legacy: %w[old new] },
       )
+
       matcher = described_class.new(:legacy).deprecated
 
       expect(matcher.matches?(api)).to be(true)
@@ -61,10 +63,12 @@ RSpec.describe Apiwork::RSpec::Matchers::DefineEnumMatcher do
 
     it 'returns false when enum is not deprecated' do
       definition = build_enum_definition(values: %w[draft sent paid])
+
       api = build_api(
         enum_registry: { status: definition },
         enum_values: { status: %w[draft sent paid] },
       )
+
       matcher = described_class.new(:status).deprecated
 
       expect(matcher.matches?(api)).to be(false)
@@ -81,10 +85,12 @@ RSpec.describe Apiwork::RSpec::Matchers::DefineEnumMatcher do
   describe '#with_description' do
     it 'returns true when description matches' do
       definition = build_enum_definition(description: 'Invoice status', values: %w[draft sent])
+
       api = build_api(
         enum_registry: { status: definition },
         enum_values: { status: %w[draft sent] },
       )
+
       matcher = described_class.new(:status).with_description('Invoice status')
 
       expect(matcher.matches?(api)).to be(true)
@@ -92,10 +98,12 @@ RSpec.describe Apiwork::RSpec::Matchers::DefineEnumMatcher do
 
     it 'returns false when description does not match' do
       definition = build_enum_definition(description: 'Other', values: %w[draft sent])
+
       api = build_api(
         enum_registry: { status: definition },
         enum_values: { status: %w[draft sent] },
       )
+
       matcher = described_class.new(:status).with_description('Invoice status')
 
       expect(matcher.matches?(api)).to be(false)
@@ -105,10 +113,12 @@ RSpec.describe Apiwork::RSpec::Matchers::DefineEnumMatcher do
   describe '#with_example' do
     it 'returns true when example matches' do
       definition = build_enum_definition(example: 'draft', values: %w[draft sent])
+
       api = build_api(
         enum_registry: { status: definition },
         enum_values: { status: %w[draft sent] },
       )
+
       matcher = described_class.new(:status).with_example('draft')
 
       expect(matcher.matches?(api)).to be(true)

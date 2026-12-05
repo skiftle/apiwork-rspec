@@ -27,7 +27,6 @@ module Apiwork
           @subject = subject
           server = subject.servers.find { |s| s.url == @url }
           return fail_with("expected #{format_subject} to define server #{@url.inspect}") unless server
-
           return true unless @checks.key?(:description)
 
           actual = server.description
